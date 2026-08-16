@@ -1,0 +1,71 @@
+@import '../styles/variables';
+
+.transcript-log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-top: 1px solid $grid-line;
+  background: rgba($bg-deep, 0.6);
+}
+
+.transcript-log__header {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 20px;
+  font-family: $font-display;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: $text-dim;
+  border-bottom: 1px solid $grid-line;
+}
+
+.transcript-log__count {
+  color: $cyan;
+}
+
+.transcript-log__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.transcript-log__empty {
+  color: $text-dim;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 24px;
+}
+
+.transcript-log__entry {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 14px;
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+  }
+}
+
+.transcript-log__tag {
+  flex-shrink: 0;
+  font-family: $font-display;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: $cyan-dim;
+  padding-top: 2px;
+}
+
+.transcript-log__entry--user .transcript-log__tag {
+  color: $amber;
+}
+
+.transcript-log__entry--interim {
+  opacity: 0.55;
+}

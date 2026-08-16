@@ -1,0 +1,118 @@
+@import '../styles/variables';
+
+.voice-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.voice-core__coords {
+  display: flex;
+  gap: 16px;
+  font-family: $font-display;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: $text-dim;
+
+  span:last-child {
+    color: $cyan;
+  }
+}
+
+.voice-core__ring-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+}
+
+.voice-core__ticks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  .tick {
+    stroke: $cyan-dim;
+    stroke-width: 1;
+  }
+  .tick--major {
+    stroke: $cyan;
+    stroke-width: 1.5;
+  }
+}
+
+.voice-core__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid $cyan-dim;
+}
+
+.voice-core__ring--outer {
+  width: 180px;
+  height: 180px;
+}
+
+.voice-core__ring--mid {
+  width: 140px;
+  height: 140px;
+  border-style: dashed;
+}
+
+.voice-core__ring-wrap--listening .voice-core__ring--outer {
+  border-color: $cyan;
+  box-shadow: 0 0 24px rgba($cyan, 0.35);
+}
+
+.voice-core__ring-wrap--speaking .voice-core__ring--mid {
+  border-color: $amber;
+  border-style: solid;
+}
+
+.voice-core__ring-wrap--thinking .voice-core__ring--outer {
+  border-color: $amber;
+  border-top-color: transparent;
+}
+
+.voice-core__core {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: rgba($cyan, 0.08);
+  border: 1px solid $cyan;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $cyan;
+
+  svg {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.voice-core__ring-wrap--speaking .voice-core__core {
+  color: $amber;
+  border-color: $amber;
+  background: rgba($amber, 0.08);
+}
+
+.voice-core__warning {
+  font-family: $font-display;
+  font-size: 12px;
+  color: $danger;
+  text-align: center;
+  max-width: 240px;
+}
